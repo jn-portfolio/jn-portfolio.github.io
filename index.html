@@ -93,6 +93,10 @@ footer{padding:22px;text-align:center;font-size:12px;color:var(--muted);letter-s
 @media (max-width:760px){#dim{display:none}}
 header b a .ch{display:inline-block;white-space:pre;opacity:0}
 @keyframes wobble{0%{transform:translateX(0%)}15%{transform:translateX(-15%) rotate(-5deg);opacity:1}30%{transform:translateX(10%) rotate(3deg)}45%{transform:translateX(-10%) rotate(-3deg)}60%{transform:translateX(5%) rotate(2deg)}75%{transform:translateX(-2%) rotate(-1deg)}100%{transform:translateX(0%);opacity:1}}
+html{cursor:url(images/ui/cursor-arrow-1x.png) 1 1,auto;cursor:-webkit-image-set(url(images/ui/cursor-arrow-1x.png) 1x,url(images/ui/cursor-arrow-2x.png) 2x) 1 1,auto;cursor:image-set(url(images/ui/cursor-arrow-1x.png) 1x,url(images/ui/cursor-arrow-2x.png) 2x) 1 1,auto}
+a[href],button,[role="button"],summary,input[type="range"]{cursor:url(images/ui/cursor-hand-1x.png) 7 1,pointer!important;cursor:-webkit-image-set(url(images/ui/cursor-hand-1x.png) 1x,url(images/ui/cursor-hand-2x.png) 2x) 7 1,pointer!important;cursor:image-set(url(images/ui/cursor-hand-1x.png) 1x,url(images/ui/cursor-hand-2x.png) 2x) 7 1,pointer!important}
+.ph{position:relative}
+.about .ph>img:first-child{display:block;width:100%;height:auto}
 #lb .cr{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:14px}
 #lb .cr p{margin:0}
 #lb .in{position:static;font:400 11px var(--serif);letter-spacing:.14em;text-transform:uppercase;border:1px solid #f4ece0aa;padding:5px 12px;border-radius:99px;cursor:pointer}
@@ -127,7 +131,7 @@ header b a .ch{display:inline-block;white-space:pre;opacity:0}
 </div>
 
 <div class="dk"><section id="about" class="about rv">
-<img src="images/banners/about.jpg" alt="A sage upholstered chair at a wooden desk with glasses and a notebook in soft window light" width="1672" height="941">
+<div class="ph"><img src="images/banners/about.jpg" alt="A sage upholstered chair at a wooden desk with glasses and a notebook in soft window light" width="1672" height="941"></div>
 <div><span class="num">01</span><h2>About</h2>
 <p class="lead">A little bit of retail. A lot of 3D rooms. More moodboards than stars in the sky.</p>
 <p>Hi, I’m Jenn! An interior stylist by craft, curator by nature. For me, the process is just as meaningful as the end result: finding a creative direction, experimenting with different possibilities, editing and iterating, and eventually seeing all the pieces come together. That’s my happy place.</p>
@@ -228,8 +232,9 @@ let busy=0;
 const play=()=>{if(busy)return;busy=1;sp.forEach((s,i)=>{s.style.animation="none";void s.offsetWidth;s.style.animation="wobble .9s "+(i*.05)+"s forwards"});setTimeout(()=>busy=0,sp.length*50+950)};
 setTimeout(play,document.getElementById("dim")?1200:300);
 a.addEventListener("mouseenter",play)}
+const COL="#bbd3e2";
 addEventListener("click",ev=>{if(ev.detail===0)return;const x=ev.clientX,y=ev.clientY;
-[-160,-125,-90,-55,-20].forEach(a=>{const e=document.createElement("div");e.setAttribute("aria-hidden","true");e.style.cssText="position:fixed;left:"+x+"px;top:"+y+"px;width:11px;height:2px;margin:-1px 0 0 -5.5px;border-radius:2px;background:#bbd3e2;pointer-events:none;z-index:100";document.body.appendChild(e);
+[-160,-125,-90,-55,-20].forEach(a=>{const e=document.createElement("div");e.setAttribute("aria-hidden","true");e.style.cssText="position:fixed;left:"+x+"px;top:"+y+"px;width:11px;height:2px;margin:-1px 0 0 -5.5px;border-radius:2px;background:"+COL+";pointer-events:none;z-index:100";document.body.appendChild(e);
 e.animate([{transform:"rotate("+a+"deg) translateX(14px) scaleX(.6)",opacity:1},{transform:"rotate("+a+"deg) translateX(26px) scaleX(1)",opacity:1,offset:.45},{transform:"rotate("+a+"deg) translateX(34px) scaleX(.3)",opacity:0}],{duration:480,easing:"ease-out"}).onfinish=()=>e.remove()})});
 })();
 </script>
